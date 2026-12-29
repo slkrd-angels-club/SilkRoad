@@ -92,7 +92,7 @@ export function normalizeSubmission(body) {
 
   const common = {
     type,
-    lang: body.lang === 'ru' ? 'ru' : 'en',
+    lang: ['ru', 'kk'].includes(body.lang) ? body.lang : 'en',
     name: required(values.name, 'Name', 200),
     email,
     phone: required(values.phone, 'Phone', 80),

@@ -30,9 +30,10 @@ const investor = {
   submittedAt: '2026-11-01T10:00:00.000Z',
 }
 
-test('founder lands in Deck In as a new inbound card the screening agent will pick up', () => {
+test('founder lands in Received as a new inbound card the screening agent will pick up', () => {
   const p = dealflowProperties(founder)
-  assert.equal(p.Stage.select.name, '📥 Deck In')
+  assert.equal(p.Stage.select.name, '📥 Received')
+  assert.equal(p.Channel.select.name, 'Website form')
   assert.equal(p['Screening Status'].select.name, 'Новая')
   assert.equal(p.Source.select.name, 'Inbound')
   assert.equal(p['Round Stage'].select.name, 'Seed')

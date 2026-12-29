@@ -1,11 +1,12 @@
 import type { Screening } from './screening'
 
 type ApplicationTab = 'investor' | 'founder'
+export type SiteLang = 'ru' | 'en' | 'kk'
 type Values = Record<string, string>
 
 type SubmitApplicationInput = {
   tab: ApplicationTab
-  lang: 'ru' | 'en'
+  lang: SiteLang
   values: Values
   screening: Screening | null
   deckText: string

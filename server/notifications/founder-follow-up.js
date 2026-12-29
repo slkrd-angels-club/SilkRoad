@@ -25,7 +25,7 @@ const escapeHtml = (value) =>
   String(value).replace(/[&<>'"]/g, (character) => HTML_ENTITIES[character])
 
 export function createFounderFollowUpEmail({ lang, name, company, email, missingItems }) {
-  const copy = COPY[lang]
+  const copy = COPY[lang] || COPY.ru // Kazakh applicants get the Russian email
   const bullets = missingItems.map((item) => `- ${item}`).join('\n')
   const text = [
     copy.greeting(name),

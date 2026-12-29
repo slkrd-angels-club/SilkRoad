@@ -25,7 +25,7 @@ export const FOUNDER_STATUSES = [
   option('Archived', 'gray'),
 ]
 
-const languageOptions = [option('RU', 'blue'), option('EN', 'purple')]
+const languageOptions = [option('RU', 'blue'), option('EN', 'purple'), option('KK', 'green')]
 const stageOptions = [
   option('Idea / prototype', 'gray'),
   option('Pre-seed', 'blue'),

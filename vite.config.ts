@@ -62,5 +62,7 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
   return {
     plugins: [react(), tailwindcss(), serverApi(env)],
+    define: { __PREVIEW__: 'false' },
+    build: { rollupOptions: { input: { ru: 'index.html', en: 'en/index.html', kk: 'kk/index.html' } } },
   }
 })

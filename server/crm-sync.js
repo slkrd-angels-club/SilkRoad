@@ -43,9 +43,10 @@ function linkParagraph(label, url) {
 export function dealflowProperties(application) {
   const properties = {
     Startup: title(application.company),
-    Stage: { select: { name: '📥 Deck In' } },
+    Stage: { select: { name: '📥 Received' } },
     'Screening Status': { select: { name: 'Новая' } },
     Source: { select: { name: 'Inbound' } },
+    Channel: { select: { name: 'Website form' } },
     Founder: richText(application.name),
     Contact: richText([application.email, application.phone].filter(Boolean).join(' · ')),
     Notes: richText(shorten(application.description, NOTES_LIMIT)),
