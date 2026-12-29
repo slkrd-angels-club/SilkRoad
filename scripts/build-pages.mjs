@@ -5,7 +5,9 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { LANGS, STRINGS, TAGS } from '../site/strings.mjs'
 
-const ORIGIN = 'https://silk-road-olive.vercel.app'
+// Vercel fills this in with the project's own production address (a custom domain once one is connected).
+const HOST = process.env.VERCEL_PROJECT_PRODUCTION_URL
+const ORIGIN = HOST ? `https://${HOST}` : ''
 const PATH = { ru: '/', en: '/en/', kk: '/kk/' }
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;')
 
@@ -60,7 +62,7 @@ export function render(lang, { base = '/', head = '', script = '' } = {}) {
 
 if (process.argv[1] === new URL(import.meta.url).pathname) {
   for (const lang of LANGS) {
-    const head = [
+    const head = !ORIGIN ? '' : [
       `<link rel="canonical" href="${ORIGIN}${PATH[lang]}">`,
       ...LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${ORIGIN}${PATH[l]}">`),
       `<link rel="alternate" hreflang="x-default" href="${ORIGIN}/">`,
